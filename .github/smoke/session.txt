@@ -1,0 +1,27 @@
+list
+list sort=price order=desc
+list type=magazine sort=title
+find category=technology
+find title="clean code"
+find price=10;30 instock=yes
+find author=martin type=book
+find year=1990;2000 sort=year
+find publisher=nobody
+find
+find price=abc
+find price=-5;
+find author=martin type=magazine
+show BK-0001
+show MG-0002
+show NP-0001
+show XX-9999
+show
+stats
+reload
+list sort=unknown
+list order=sideways
+list colour=red
+hello
+FIND CATEGORY=SCIENCE
+help
+exit

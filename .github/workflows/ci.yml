@@ -7,7 +7,11 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
 
@@ -23,3 +27,11 @@ jobs:
 
       - name: Test
         run: dotnet test --no-build --configuration Release --logger "console;verbosity=normal"
+
+      - name: Smoke run (CSV data)
+        shell: bash
+        run: dotnet run --no-build --configuration Release --project src/PrintedProductsWarehouse.Main < .github/smoke/session.txt
+
+      - name: Smoke run (JSON data)
+        shell: bash
+        run: dotnet run --no-build --configuration Release --project src/PrintedProductsWarehouse.Main -- app-json < .github/smoke/session.txt
