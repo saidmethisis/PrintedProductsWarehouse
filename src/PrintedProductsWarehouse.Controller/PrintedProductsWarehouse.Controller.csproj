@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PrintedProductsWarehouse.Controller</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PrintedProductsWarehouse.Service\PrintedProductsWarehouse.Service.csproj" />
+  </ItemGroup>
+
+</Project>
