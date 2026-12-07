@@ -123,12 +123,20 @@ public class ProductServiceTests
     }
 
     [Test]
-    public void Search_InStockOnly_ExcludesZeroQuantity()
+    public void Search_InStockYes_ExcludesZeroQuantity()
     {
-        var result = service.Search(new SearchCriteria { InStockOnly = true }, SortOptions.Default);
+        var result = service.Search(new SearchCriteria { InStock = true }, SortOptions.Default);
 
         Assert.That(result.All(p => p.Quantity > 0), Is.True);
         Assert.That(result, Has.Count.EqualTo(TotalCount - 1));
+    }
+
+    [Test]
+    public void Search_InStockNo_ReturnsOnlyOutOfStock()
+    {
+        var result = service.Search(new SearchCriteria { InStock = false }, SortOptions.Default);
+
+        Assert.That(result.Select(p => p.Id), Is.EqualTo(new[] { "BK-0002" }));
     }
 
     [Test]
@@ -234,23 +242,21 @@ public class ProductServiceTests
     [Test]
     public void GetSummary_CountsTotals()
     {
+        // Expected values are worked out by hand from the TestProducts data set.
         var summary = new ProductService(daoFactory, lowStockThreshold: 3).GetSummary();
-
-        var all = TestProducts.Books().Cast<PrintedProduct>()
-            .Concat(TestProducts.Magazines())
-            .Concat(TestProducts.Newspapers())
-            .ToList();
 
         Assert.Multiple(() =>
         {
-            Assert.That(summary.TotalTitles, Is.EqualTo(all.Count));
-            Assert.That(summary.TotalUnits, Is.EqualTo(all.Sum(p => p.Quantity)));
-            Assert.That(summary.TotalValue, Is.EqualTo(all.Sum(p => p.StockValue)));
+            Assert.That(summary.TotalTitles, Is.EqualTo(9));
+            Assert.That(summary.TotalUnits, Is.EqualTo(249));
+            Assert.That(summary.TotalValue, Is.EqualTo(1845.70m));
             Assert.That(summary.OutOfStockCount, Is.EqualTo(1));
             Assert.That(summary.LowStockCount, Is.EqualTo(2));
             Assert.That(summary.LowStockThreshold, Is.EqualTo(3));
             Assert.That(summary.ByType.Select(t => t.Type), Is.EqualTo(new[] { "Book", "Magazine", "Newspaper" }));
-            Assert.That(summary.ByType[0].Titles, Is.EqualTo(TestProducts.Books().Count));
+            Assert.That(summary.ByType.Select(t => t.Titles), Is.EqualTo(new[] { 4, 3, 2 }));
+            Assert.That(summary.ByType.Select(t => t.Units), Is.EqualTo(new[] { 22, 67, 160 }));
+            Assert.That(summary.ByType.Select(t => t.Value), Is.EqualTo(new[] { 774.60m, 581.10m, 490.00m }));
         });
     }
 

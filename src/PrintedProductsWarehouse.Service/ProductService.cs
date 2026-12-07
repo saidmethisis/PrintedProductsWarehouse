@@ -178,9 +178,10 @@ public sealed class ProductService : IProductService
             predicates.Add(new YearRangePredicate(criteria.Year));
         }
 
-        if (criteria.InStockOnly)
+        if (criteria.InStock is { } inStock)
         {
-            predicates.Add(new InStockPredicate());
+            IPredicate<PrintedProduct> stock = new InStockPredicate();
+            predicates.Add(inStock ? stock : stock.Not());
         }
 
         return new AndPredicate<PrintedProduct>(predicates);

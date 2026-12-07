@@ -67,6 +67,7 @@ public class CsvSourceTests
     [TestCase("BK-0001;Clean Code;Technology;Prentice Hall;35.50;-1;2008;Robert C. Martin;978;464;Paperback", "Quantity cannot be negative")]
     [TestCase("BK-0001;;Technology;Prentice Hall;35.50;12;2008;Robert C. Martin;978;464;Paperback", "title")]
     [TestCase("BK-0001;Clean Code;5;Prentice Hall;35.50;12;2008;Robert C. Martin;978;464;Paperback", "Category")]
+    [TestCase("BK-0001;Clean Code;Science,Education;Prentice Hall;35.50;12;2008;Robert C. Martin;978;464;Paperback", "Category")]
     public void Enumerate_MalformedLine_ThrowsDaoExceptionWithLineNumber(string line, string expectedReason)
     {
         using var file = new TempFile(BookHeader + "\n" + line + "\n");

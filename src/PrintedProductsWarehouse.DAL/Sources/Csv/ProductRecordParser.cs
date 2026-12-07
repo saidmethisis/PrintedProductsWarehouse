@@ -1,5 +1,5 @@
-using System.Globalization;
 using PrintedProductsWarehouse.Domain.Entities;
+using PrintedProductsWarehouse.Domain.Parsing;
 
 namespace PrintedProductsWarehouse.DAL.Sources.Csv;
 
@@ -47,38 +47,31 @@ public abstract class ProductRecordParser<T> : IRecordParser<T>
     /// <summary>Parses an integer written with invariant culture.</summary>
     /// <exception cref="FormatException">When the text is not an integer.</exception>
     protected internal static int ParseInt(string text, string fieldName) =>
-        int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
+        InvariantParser.TryParseInt(text, out var value)
             ? value
             : throw new FormatException($"{fieldName} must be an integer, but was '{text}'.");
 
     /// <summary>Parses a decimal number written with invariant culture (dot as separator).</summary>
     /// <exception cref="FormatException">When the text is not a number.</exception>
     protected internal static decimal ParseDecimal(string text, string fieldName) =>
-        decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var value)
+        InvariantParser.TryParseDecimal(text, out var value)
             ? value
             : throw new FormatException($"{fieldName} must be a number, but was '{text}'.");
 
     /// <summary>Parses a date in <c>yyyy-MM-dd</c> format.</summary>
     /// <exception cref="FormatException">When the text is not a valid date.</exception>
     protected internal static DateOnly ParseDate(string text, string fieldName) =>
-        DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var value)
+        InvariantParser.TryParseDate(text, out var value)
             ? value
-            : throw new FormatException($"{fieldName} must be a date in format yyyy-MM-dd, but was '{text}'.");
+            : throw new FormatException($"{fieldName} must be a date in format {InvariantParser.DateFormat}, but was '{text}'.");
 
-    /// <summary>Parses an enum member by name, ignoring case. Numeric values are rejected.</summary>
+    /// <summary>Parses an enum member by name, ignoring case.</summary>
     /// <exception cref="FormatException">When the text is not a member name.</exception>
     protected internal static TEnum ParseEnum<TEnum>(string text, string fieldName)
-        where TEnum : struct, Enum
-    {
-        var isName = text.Length > 0 && char.IsLetter(text[0]);
-        if (isName && Enum.TryParse<TEnum>(text, ignoreCase: true, out var value) && Enum.IsDefined(value))
-        {
-            return value;
-        }
-
-        throw new FormatException(
-            $"{fieldName} must be one of {string.Join(", ", Enum.GetNames<TEnum>())}, but was '{text}'.");
-    }
+        where TEnum : struct, Enum =>
+        InvariantParser.TryParseEnum<TEnum>(text, out var value)
+            ? value
+            : throw new FormatException($"{fieldName} must be one of {InvariantParser.DescribeNames<TEnum>()}, but was '{text}'.");
 
     /// <summary>
     /// Values of the shared columns.

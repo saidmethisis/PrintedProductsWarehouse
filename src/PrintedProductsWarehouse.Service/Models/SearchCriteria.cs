@@ -35,8 +35,11 @@ public sealed record SearchCriteria
     /// <summary>Publication year range.</summary>
     public Range<int>? Year { get; init; }
 
-    /// <summary>When <c>true</c>, only products with at least one unit in stock are returned.</summary>
-    public bool InStockOnly { get; init; }
+    /// <summary>
+    /// Stock condition: <c>true</c> returns only products with at least one unit in stock,
+    /// <c>false</c> only products that are out of stock, <c>null</c> does not filter by stock.
+    /// </summary>
+    public bool? InStock { get; init; }
 
     /// <summary>Whether no condition is set.</summary>
     public bool IsEmpty => this == new SearchCriteria();

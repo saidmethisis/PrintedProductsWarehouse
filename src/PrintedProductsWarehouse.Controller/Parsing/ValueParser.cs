@@ -1,4 +1,5 @@
 using System.Globalization;
+using PrintedProductsWarehouse.Domain.Parsing;
 using PrintedProductsWarehouse.Domain.ValueObjects;
 
 namespace PrintedProductsWarehouse.Controller.Parsing;
@@ -18,14 +19,13 @@ public static class ValueParser
     public static TEnum ParseEnum<TEnum>(string text, string parameterName)
         where TEnum : struct, Enum
     {
-        var isName = text.Length > 0 && char.IsLetter(text[0]);
-        if (isName && Enum.TryParse<TEnum>(text, ignoreCase: true, out var value) && Enum.IsDefined(value))
+        if (InvariantParser.TryParseEnum<TEnum>(text, out var value))
         {
             return value;
         }
 
         throw new InvalidRequestException(
-            $"Invalid {parameterName} '{text}'. Use one of: {string.Join(", ", Enum.GetNames<TEnum>()).ToLowerInvariant()}.");
+            $"Invalid {parameterName} '{text}'. Use one of: {InvariantParser.DescribeNames<TEnum>().ToLowerInvariant()}.");
     }
 
     /// <summary>
@@ -84,7 +84,9 @@ public static class ValueParser
 
         if (min.CompareTo(max) > 0)
         {
-            throw new InvalidRequestException($"Invalid {parameterName}: minimum {min} is greater than maximum {max}.");
+            throw new InvalidRequestException(string.Create(
+                CultureInfo.InvariantCulture,
+                $"Invalid {parameterName}: minimum {min} is greater than maximum {max}."));
         }
 
         return new Range<T>(min, max);
@@ -103,8 +105,8 @@ public static class ValueParser
     }
 
     private static bool TryParseDecimal(string text, out decimal value) =>
-        decimal.TryParse(text.Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out value);
+        InvariantParser.TryParseDecimal(text.Replace(',', '.'), out value);
 
     private static bool TryParseInt(string text, out int value) =>
-        int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out value);
+        InvariantParser.TryParseInt(text, out value);
 }

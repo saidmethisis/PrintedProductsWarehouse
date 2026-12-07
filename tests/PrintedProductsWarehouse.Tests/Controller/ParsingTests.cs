@@ -105,6 +105,8 @@ public class ParsingTests
 
     [TestCase("comic")]
     [TestCase("1")]
+    [TestCase("book,magazine")]
+    [TestCase("")]
     public void ParseEnum_UnknownOrNumeric_Throws(string text)
     {
         var ex = Assert.Throws<InvalidRequestException>(() => ValueParser.ParseEnum<ProductType>(text, "type"));
@@ -132,7 +134,7 @@ public class ParsingTests
             Assert.That(criteria.Price!.Max, Is.EqualTo(2m));
             Assert.That(criteria.Quantity!.Min, Is.EqualTo(3));
             Assert.That(criteria.Year!.Min, Is.EqualTo(2000));
-            Assert.That(criteria.InStockOnly, Is.True);
+            Assert.That(criteria.InStock, Is.True);
         });
     }
 
@@ -163,11 +165,37 @@ public class ParsingTests
     }
 
     [TestCase("sort=color")]
+    [TestCase("sort=price,year")]
     [TestCase("order=up")]
     public void ParseSort_InvalidValues_Throw(string parameter)
     {
         var arguments = CommandArguments.Parse([parameter], QueryParser.SortKeys);
 
         Assert.Throws<InvalidRequestException>(() => QueryParser.ParseSort(arguments));
+    }
+
+    [TestCase("instock=yes", true)]
+    [TestCase("instock=no", false)]
+    public void ParseCriteria_InStock_IsTriState(string parameter, bool expected)
+    {
+        var criteria = QueryParser.ParseCriteria(CommandArguments.Parse([parameter], QueryParser.FilterKeys));
+
+        Assert.That(criteria.InStock, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void ParseCriteria_NoInStock_LeavesStockUnfiltered()
+    {
+        var criteria = QueryParser.ParseCriteria(CommandArguments.Parse(["title=a"], QueryParser.FilterKeys));
+
+        Assert.That(criteria.InStock, Is.Null);
+    }
+
+    [Test]
+    public void ParseCriteria_CategoryList_IsRejected()
+    {
+        var arguments = CommandArguments.Parse(["category=science,education"], QueryParser.FilterKeys);
+
+        Assert.Throws<InvalidRequestException>(() => QueryParser.ParseCriteria(arguments));
     }
 }

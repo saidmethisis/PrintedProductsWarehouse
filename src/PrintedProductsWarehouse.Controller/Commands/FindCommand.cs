@@ -14,7 +14,7 @@ public sealed class FindCommand(IProductService service) : ServiceCommand(servic
     public override CommandInfo Info { get; } = new(
         "find",
         "find <filter=value>... [sort=field] [order=asc|desc]",
-        "Search by id, title, author, publisher, type, category, price, qty, year, instock. " +
+        "Search by id, title, author, publisher, type, category, price, qty, year, instock (yes = in stock, no = out of stock). " +
         "Ranges: price=10;50, price=10; (from), price=;50 (up to), year=2020 (exact). " +
         "Text with spaces in quotes: title=\"war and peace\".");
 

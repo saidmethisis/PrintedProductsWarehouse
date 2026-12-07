@@ -40,7 +40,7 @@ public static class QueryParser
             Price = MapReference(arguments.Get("price"), v => ValueParser.ParseDecimalRange(v, "price")),
             Quantity = MapReference(arguments.Get("qty"), v => ValueParser.ParseIntRange(v, "qty")),
             Year = MapReference(arguments.Get("year"), v => ValueParser.ParseIntRange(v, "year")),
-            InStockOnly = arguments.Get("instock") is { } flag && ValueParser.ParseFlag(flag, "instock"),
+            InStock = MapValue(arguments.Get("instock"), v => ValueParser.ParseFlag(v, "instock")),
         };
     }
 

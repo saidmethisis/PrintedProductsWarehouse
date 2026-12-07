@@ -1,4 +1,4 @@
-using System.Globalization;
+using PrintedProductsWarehouse.Domain.Parsing;
 
 namespace PrintedProductsWarehouse.Main.Config;
 
@@ -115,9 +115,9 @@ public static class ConfigurationManager
         new($"{sourceName}, line {lineNumber}: {message}");
 
     private static DateOnly ParseDate(string value, string key) =>
-        DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+        InvariantParser.TryParseDate(value, out var date)
             ? date
-            : throw new FormatException($"{key} must be a date in format yyyy-MM-dd, but was '{value}'.");
+            : throw new FormatException($"{key} must be a date in format {InvariantParser.DateFormat}, but was '{value}'.");
 
     private static bool ParseBool(string value, string key) =>
         bool.TryParse(value, out var result)
@@ -125,12 +125,12 @@ public static class ConfigurationManager
             : throw new FormatException($"{key} must be true or false, but was '{value}'.");
 
     private static int ParseNonNegativeInt(string value, string key) =>
-        int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) && result >= 0
+        InvariantParser.TryParseInt(value, out var result) && result >= 0
             ? result
             : throw new FormatException($"{key} must be a non-negative integer, but was '{value}'.");
 
     private static DataFormat ParseFormat(string value) =>
-        Enum.TryParse<DataFormat>(value, ignoreCase: true, out var format) && Enum.IsDefined(format) && char.IsLetter(value[0])
+        InvariantParser.TryParseEnum<DataFormat>(value, out var format)
             ? format
             : throw new FormatException($"source.format must be csv or json, but was '{value}'.");
 }

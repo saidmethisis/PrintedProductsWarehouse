@@ -55,6 +55,7 @@ public class ConfigurationManagerTests
     [TestCase("app.name=", "no value")]
     [TestCase("source.format=xml", "csv or json")]
     [TestCase("source.format=1", "csv or json")]
+    [TestCase("source.format=csv,json", "csv or json")]
     [TestCase("cache.enabled=maybe", "true or false")]
     [TestCase("stock.lowThreshold=-1", "non-negative")]
     [TestCase("app.created=07.12.2026", "yyyy-MM-dd")]
