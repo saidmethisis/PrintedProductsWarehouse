@@ -68,7 +68,8 @@ public class JsonSourceTests
     [TestCase("[null]", "null elements")]
     [TestCase("""[{ "id": "BK-1", "title": "", "category": "Fiction", "publisher": "P", "year": 2000, "price": 1, "quantity": 1, "author": "A", "isbn": "I", "pageCount": 1, "coverType": "Paperback" }]""", "invalid record")]
     [TestCase("""[{ "id": "BK-1", "title": "T", "category": "Cooking", "publisher": "P", "year": 2000, "price": 1, "quantity": 1, "author": "A", "isbn": "I", "pageCount": 1, "coverType": "Paperback" }]""", "invalid JSON")]
-    [TestCase("""[{ "id": "BK-1", "title": "T", "category": "Fiction" }]""", "invalid record")]
+    [TestCase("""[{ "id": "BK-1", "title": "T", "category": "Fiction" }]""", "invalid JSON")]
+    [TestCase("""[{ "id": "BK-1", "title": "T", "category": "Fiction", "publisher": "P", "year": 2000, "quantity": 1, "author": "A", "isbn": "I", "pageCount": 1, "coverType": "Paperback" }]""", "invalid JSON")]
     public void Enumerate_InvalidContent_ThrowsDaoException(string json, string expectedReason)
     {
         using var file = new TempFile(json, ".json");

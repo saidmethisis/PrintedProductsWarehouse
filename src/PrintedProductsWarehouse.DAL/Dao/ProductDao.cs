@@ -1,6 +1,5 @@
 using PrintedProductsWarehouse.DAL.Sources;
 using PrintedProductsWarehouse.Domain.Entities;
-using PrintedProductsWarehouse.Domain.Predicates;
 
 namespace PrintedProductsWarehouse.DAL.Dao;
 
@@ -8,7 +7,7 @@ namespace PrintedProductsWarehouse.DAL.Dao;
 /// DAO that reads products from an <see cref="ISource{T}"/> and checks that identifiers are unique.
 /// </summary>
 /// <typeparam name="T">Type of product.</typeparam>
-public sealed class ProductDao<T> : IProductDao<T>
+public sealed class ProductDao<T> : ProductDaoBase<T>
     where T : PrintedProduct
 {
     private readonly ISource<T> source;
@@ -20,7 +19,7 @@ public sealed class ProductDao<T> : IProductDao<T>
     }
 
     /// <inheritdoc />
-    public IReadOnlyList<T> FindAll()
+    public override IReadOnlyList<T> FindAll()
     {
         var products = new List<T>();
         var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -36,12 +35,5 @@ public sealed class ProductDao<T> : IProductDao<T>
         }
 
         return products;
-    }
-
-    /// <inheritdoc />
-    public IReadOnlyList<T> Find(IPredicate<T> predicate)
-    {
-        ArgumentNullException.ThrowIfNull(predicate);
-        return FindAll().Where(predicate.Test).ToList();
     }
 }

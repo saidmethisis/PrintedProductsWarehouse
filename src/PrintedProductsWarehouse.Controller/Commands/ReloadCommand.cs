@@ -16,10 +16,7 @@ public sealed class ReloadCommand(IProductService service) : ServiceCommand(serv
     /// <inheritdoc />
     protected override Response ExecuteCore(Request request)
     {
-        if (request.Parameters.Count != 0)
-        {
-            throw new InvalidRequestException("This command takes no parameters.");
-        }
+        RequireNoParameters(request);
 
         var count = Service.Reload();
         return Response.Info($"Inventory reloaded: {count} product(s).");

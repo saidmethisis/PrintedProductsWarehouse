@@ -1,5 +1,4 @@
 using PrintedProductsWarehouse.Domain.Entities;
-using PrintedProductsWarehouse.Domain.Predicates;
 
 namespace PrintedProductsWarehouse.DAL.Dao;
 
@@ -9,7 +8,7 @@ namespace PrintedProductsWarehouse.DAL.Dao;
 /// A failed read is not cached.
 /// </summary>
 /// <typeparam name="T">Type of product.</typeparam>
-public sealed class CachingProductDao<T> : IProductDao<T>, ICacheable
+public sealed class CachingProductDao<T> : ProductDaoBase<T>, ICacheable
     where T : PrintedProduct
 {
     private readonly IProductDao<T> inner;
@@ -35,19 +34,12 @@ public sealed class CachingProductDao<T> : IProductDao<T>, ICacheable
     }
 
     /// <inheritdoc />
-    public IReadOnlyList<T> FindAll()
+    public override IReadOnlyList<T> FindAll()
     {
         lock (sync)
         {
             return cache ??= inner.FindAll();
         }
-    }
-
-    /// <inheritdoc />
-    public IReadOnlyList<T> Find(IPredicate<T> predicate)
-    {
-        ArgumentNullException.ThrowIfNull(predicate);
-        return FindAll().Where(predicate.Test).ToList();
     }
 
     /// <inheritdoc />

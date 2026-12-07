@@ -16,10 +16,7 @@ public sealed class StatsCommand(IProductService service) : ServiceCommand(servi
     /// <inheritdoc />
     protected override Response ExecuteCore(Request request)
     {
-        if (request.Parameters.Count != 0)
-        {
-            throw new InvalidRequestException("This command takes no parameters.");
-        }
+        RequireNoParameters(request);
 
         return Response.SummaryOf(Service.GetSummary());
     }

@@ -1,4 +1,3 @@
-using System.Collections;
 using PrintedProductsWarehouse.Domain.Entities;
 
 namespace PrintedProductsWarehouse.DAL.Sources.Csv;
@@ -9,7 +8,7 @@ namespace PrintedProductsWarehouse.DAL.Sources.Csv;
 /// The file is read lazily, line by line, and closed when the enumeration ends.
 /// </summary>
 /// <typeparam name="T">Type of product in the file.</typeparam>
-public sealed class CsvSource<T> : ISource<T>
+public sealed class CsvSource<T> : FileSource<T>
     where T : PrintedProduct
 {
     /// <summary>Field separator.</summary>
@@ -17,7 +16,6 @@ public sealed class CsvSource<T> : ISource<T>
 
     private const string CommentPrefix = "#";
 
-    private readonly string filePath;
     private readonly IRecordParser<T> parser;
 
     /// <summary>
@@ -26,24 +24,15 @@ public sealed class CsvSource<T> : ISource<T>
     /// <param name="filePath">Path to the file.</param>
     /// <param name="parser">Converts the fields of a line into a product.</param>
     public CsvSource(string filePath, IRecordParser<T> parser)
+        : base(filePath)
     {
-        if (string.IsNullOrWhiteSpace(filePath))
-        {
-            throw new ArgumentException("File path must not be empty.", nameof(filePath));
-        }
-
-        this.filePath = filePath;
         this.parser = parser ?? throw new ArgumentNullException(nameof(parser));
     }
 
     /// <inheritdoc />
-    public string Location => filePath;
-
-    /// <inheritdoc />
-    /// <exception cref="DaoException">When the file is missing, unreadable or a line is malformed.</exception>
-    public IEnumerator<T> GetEnumerator()
+    public override IEnumerator<T> GetEnumerator()
     {
-        using var reader = OpenReader();
+        using var reader = Open(path => new StreamReader(path));
         var lineNumber = 1;
 
         // The header only documents the columns; it is skipped.
@@ -60,26 +49,6 @@ public sealed class CsvSource<T> : ISource<T>
         }
     }
 
-    /// <inheritdoc />
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-
-    private StreamReader OpenReader()
-    {
-        if (!File.Exists(filePath))
-        {
-            throw new DaoException($"Data file not found: {filePath}");
-        }
-
-        try
-        {
-            return new StreamReader(filePath);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            throw new DaoException($"Cannot open data file {filePath}: {ex.Message}", ex);
-        }
-    }
-
     private string? ReadLine(StreamReader reader, int lineNumber)
     {
         try
@@ -88,7 +57,7 @@ public sealed class CsvSource<T> : ISource<T>
         }
         catch (IOException ex)
         {
-            throw new DaoException($"Cannot read line {lineNumber} of {filePath}: {ex.Message}", ex);
+            throw new DaoException($"Cannot read line {lineNumber} of {FilePath}: {ex.Message}", ex);
         }
     }
 
@@ -102,7 +71,7 @@ public sealed class CsvSource<T> : ISource<T>
         }
         catch (Exception ex) when (ex is FormatException or ArgumentException)
         {
-            throw new DaoException($"{Path.GetFileName(filePath)}, line {lineNumber}: {ex.Message}", ex);
+            throw new DaoException($"{FileName}, line {lineNumber}: {ex.Message}", ex);
         }
     }
 }

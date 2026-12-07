@@ -46,6 +46,18 @@ public abstract class ServiceCommand : ICommand
     }
 
     /// <summary>
+    /// Checks that the request has no parameters, for commands that take none.
+    /// </summary>
+    /// <exception cref="InvalidRequestException">When parameters were given.</exception>
+    protected static void RequireNoParameters(Request request)
+    {
+        if (request.Parameters.Count != 0)
+        {
+            throw new InvalidRequestException("This command takes no parameters.");
+        }
+    }
+
+    /// <summary>
     /// Executes the command. May throw <see cref="InvalidRequestException"/> or <see cref="ServiceException"/>.
     /// </summary>
     protected abstract Response ExecuteCore(Request request);

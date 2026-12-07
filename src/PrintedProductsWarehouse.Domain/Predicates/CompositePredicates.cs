@@ -1,58 +1,46 @@
 namespace PrintedProductsWarehouse.Domain.Predicates;
 
 /// <summary>
-/// Predicate that every item satisfies.
+/// Base for predicates built from several inner predicates.
 /// </summary>
-public sealed class AnyPredicate<T> : IPredicate<T>
+public abstract class CompositePredicate<T> : IPredicate<T>
 {
+    /// <summary>Stores the inner predicates.</summary>
+    /// <exception cref="ArgumentException">When the list contains <c>null</c>.</exception>
+    protected CompositePredicate(IEnumerable<IPredicate<T>> predicates)
+    {
+        ArgumentNullException.ThrowIfNull(predicates);
+        Predicates = predicates.ToList();
+
+        if (Predicates.Any(p => p is null))
+        {
+            throw new ArgumentException("Predicates must not contain null.", nameof(predicates));
+        }
+    }
+
+    /// <summary>The inner predicates.</summary>
+    protected IReadOnlyList<IPredicate<T>> Predicates { get; }
+
     /// <inheritdoc />
-    public bool Test(T item) => true;
+    public abstract bool Test(T item);
 }
 
 /// <summary>
 /// Satisfied when all inner predicates are satisfied. With no inner predicates it is always satisfied.
 /// </summary>
-public sealed class AndPredicate<T> : IPredicate<T>
+public sealed class AndPredicate<T>(IEnumerable<IPredicate<T>> predicates) : CompositePredicate<T>(predicates)
 {
-    private readonly IReadOnlyList<IPredicate<T>> predicates;
-
-    /// <summary>Creates the conjunction of the given predicates.</summary>
-    public AndPredicate(IEnumerable<IPredicate<T>> predicates)
-    {
-        ArgumentNullException.ThrowIfNull(predicates);
-        this.predicates = predicates.ToList();
-
-        if (this.predicates.Any(p => p is null))
-        {
-            throw new ArgumentException("Predicates must not contain null.", nameof(predicates));
-        }
-    }
-
     /// <inheritdoc />
-    public bool Test(T item) => predicates.All(p => p.Test(item));
+    public override bool Test(T item) => Predicates.All(p => p.Test(item));
 }
 
 /// <summary>
 /// Satisfied when at least one inner predicate is satisfied. With no inner predicates it is never satisfied.
 /// </summary>
-public sealed class OrPredicate<T> : IPredicate<T>
+public sealed class OrPredicate<T>(IEnumerable<IPredicate<T>> predicates) : CompositePredicate<T>(predicates)
 {
-    private readonly IReadOnlyList<IPredicate<T>> predicates;
-
-    /// <summary>Creates the disjunction of the given predicates.</summary>
-    public OrPredicate(IEnumerable<IPredicate<T>> predicates)
-    {
-        ArgumentNullException.ThrowIfNull(predicates);
-        this.predicates = predicates.ToList();
-
-        if (this.predicates.Any(p => p is null))
-        {
-            throw new ArgumentException("Predicates must not contain null.", nameof(predicates));
-        }
-    }
-
     /// <inheritdoc />
-    public bool Test(T item) => predicates.Any(p => p.Test(item));
+    public override bool Test(T item) => Predicates.Any(p => p.Test(item));
 }
 
 /// <summary>

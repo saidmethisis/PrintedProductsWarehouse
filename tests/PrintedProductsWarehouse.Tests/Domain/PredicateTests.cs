@@ -140,7 +140,6 @@ public class PredicateTests
         {
             Assert.That(new AndPredicate<PrintedProduct>([]).Test(CleanCode), Is.True);
             Assert.That(new OrPredicate<PrintedProduct>([]).Test(CleanCode), Is.False);
-            Assert.That(new AnyPredicate<PrintedProduct>().Test(CleanCode), Is.True);
         });
     }
 
