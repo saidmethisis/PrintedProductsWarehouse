@@ -4,7 +4,11 @@ using PrintedProductsWarehouse.DAL.Sources.Csv;
 using PrintedProductsWarehouse.DAL.Sources.Json;
 using PrintedProductsWarehouse.Domain.Entities;
 using PrintedProductsWarehouse.Main.Config;
+using PrintedProductsWarehouse.Main.DependencyInjection;
+using PrintedProductsWarehouse.Main.Logging;
+using PrintedProductsWarehouse.Service;
 using PrintedProductsWarehouse.Service.Factory;
+using PrintedProductsWarehouse.Service.Logging;
 using PrintedProductsWarehouse.View;
 using PrintedProductsWarehouse.View.Console;
 using PrintedProductsWarehouse.View.Factory;
@@ -12,8 +16,8 @@ using PrintedProductsWarehouse.View.Factory;
 namespace PrintedProductsWarehouse.Main;
 
 /// <summary>
-/// Composition root: wires the layers together according to the configuration.
-/// This is the only place that knows the concrete classes of every layer.
+/// Composition root: wires the layers together according to the configuration through a
+/// <see cref="DependencyContainer"/>. This is the only place that knows the concrete classes of every layer.
 /// </summary>
 public sealed class Startup
 {
@@ -34,16 +38,37 @@ public sealed class Startup
     /// <summary>
     /// Builds every layer and returns the view, ready to start.
     /// </summary>
-    public IView CreateView(IConsole console)
+    public IView CreateView(IConsole console) => CreateContainer(console).Resolve<IViewFactory>().CreateView();
+
+    /// <summary>
+    /// Registers the components of every layer in a dependency container. Each layer is built
+    /// from the one below it, and the configuration decides which implementations are used:
+    /// CSV or JSON sources, cached or direct DAOs, a plain or a logging service.
+    /// </summary>
+    public DependencyContainer CreateContainer(IConsole console)
     {
         ArgumentNullException.ThrowIfNull(console);
 
-        var daoFactory = CreateDaoFactory();
-        var serviceFactory = new ServiceFactory(daoFactory, configuration.LowStockThreshold);
-        var controllerFactory = new ControllerFactory(serviceFactory);
-        var viewFactory = new ViewFactory(controllerFactory, console, CreateApplicationInfo());
+        var container = new DependencyContainer()
+            .AddInstance(console)
+            .AddInstance(CreateApplicationInfo())
+            .AddSingleton<IDaoFactory>(_ => CreateDaoFactory())
+            .AddSingleton<IProductService>(CreateProductService)
+            .AddSingleton<IServiceFactory>(c => ConfiguredServiceFactory(c.Resolve<IDaoFactory>(), c.Resolve<IProductService>()))
+            .AddSingleton<IControllerFactory>(c => new ControllerFactory(c.Resolve<IServiceFactory>()))
+            .AddSingleton<IViewFactory>(c => new ViewFactory(
+                c.Resolve<IControllerFactory>(),
+                c.Resolve<IConsole>(),
+                c.Resolve<ApplicationInfo>()));
 
-        return viewFactory.CreateView();
+        if (configuration.LogEnabled)
+        {
+            container.AddSingleton<IOperationLog>(c => new FileOperationLog(
+                AppPath(configuration.LogFile),
+                warning => c.Resolve<IConsole>().WriteLine(warning, OutputStyle.Muted)));
+        }
+
+        return container;
     }
 
     /// <summary>
@@ -75,6 +100,22 @@ public sealed class Startup
         return factory;
     }
 
+    private IProductService CreateProductService(DependencyContainer container)
+    {
+        var service = new ProductService(container.Resolve<IDaoFactory>(), configuration.LowStockThreshold);
+
+        return configuration.LogEnabled
+            ? new LoggingProductService(service, container.Resolve<IOperationLog>())
+            : service;
+    }
+
+    private static ServiceFactory ConfiguredServiceFactory(IDaoFactory daoFactory, IProductService service)
+    {
+        var factory = new ServiceFactory(daoFactory);
+        factory.Configure(service);
+        return factory;
+    }
+
     private ApplicationInfo CreateApplicationInfo() => new(
         configuration.AppName,
         configuration.AppVersion,
@@ -82,6 +123,7 @@ public sealed class Startup
         configuration.DeveloperName,
         configuration.DeveloperEmail);
 
-    private string DataPath(string fileName) =>
-        Path.GetFullPath(Path.Combine(baseDirectory, configuration.DataDirectory, fileName));
+    private string DataPath(string fileName) => AppPath(Path.Combine(configuration.DataDirectory, fileName));
+
+    private string AppPath(string relativePath) => Path.GetFullPath(Path.Combine(baseDirectory, relativePath));
 }

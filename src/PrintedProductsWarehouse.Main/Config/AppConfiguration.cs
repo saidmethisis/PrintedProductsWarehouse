@@ -50,4 +50,10 @@ public sealed record AppConfiguration
 
     /// <summary>Quantity at or below which a product counts as low on stock.</summary>
     public int LowStockThreshold { get; init; } = 5;
+
+    /// <summary>Whether every service operation is recorded in <see cref="LogFile"/>.</summary>
+    public bool LogEnabled { get; init; }
+
+    /// <summary>File for the operation log; relative paths start at the application folder.</summary>
+    public string LogFile { get; init; } = "logs/operations.log";
 }

@@ -25,6 +25,8 @@ public static class ConfigurationManager
         ["source.newspapers"] = (c, v) => c with { NewspapersFile = v },
         ["cache.enabled"] = (c, v) => c with { CacheEnabled = ParseBool(v, "cache.enabled") },
         ["stock.lowThreshold"] = (c, v) => c with { LowStockThreshold = ParseNonNegativeInt(v, "stock.lowThreshold") },
+        ["log.enabled"] = (c, v) => c with { LogEnabled = ParseBool(v, "log.enabled") },
+        ["log.file"] = (c, v) => c with { LogFile = v },
     };
 
     /// <summary>

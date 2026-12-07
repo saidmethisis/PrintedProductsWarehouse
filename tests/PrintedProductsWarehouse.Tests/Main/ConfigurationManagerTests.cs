@@ -31,6 +31,8 @@ public class ConfigurationManagerTests
             "source.newspapers=n.json",
             "cache.enabled=false",
             "stock.lowThreshold=10",
+            "log.enabled=true",
+            "log.file=out/ops.log",
         ]);
 
         Assert.That(config, Is.EqualTo(new AppConfiguration
@@ -47,6 +49,8 @@ public class ConfigurationManagerTests
             NewspapersFile = "n.json",
             CacheEnabled = false,
             LowStockThreshold = 10,
+            LogEnabled = true,
+            LogFile = "out/ops.log",
         }));
     }
 
@@ -57,6 +61,7 @@ public class ConfigurationManagerTests
     [TestCase("source.format=1", "csv or json")]
     [TestCase("source.format=csv,json", "csv or json")]
     [TestCase("cache.enabled=maybe", "true or false")]
+    [TestCase("log.enabled=sometimes", "true or false")]
     [TestCase("stock.lowThreshold=-1", "non-negative")]
     [TestCase("app.created=07.12.2026", "yyyy-MM-dd")]
     public void Parse_InvalidLine_ThrowsWithLineNumber(string line, string expected)

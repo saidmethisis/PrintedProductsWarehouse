@@ -62,8 +62,35 @@ PrintedProductsWarehouse.Main        Program, Startup (composition root), config
 ```
 
 Patterns used: DAO, abstract factory + singleton-style default instances, command,
-specification (predicates), decorator (caching DAO), template method (record parsers,
-service commands), DTO, front controller.
+specification (predicates), decorator (caching DAO, logging service), template method (record
+parsers, service commands, file sources), DTO, front controller, dependency injection.
+
+### Dependency injection and configuration
+
+`Startup` registers every component in a small hand-written `DependencyContainer`
+(`Main/DependencyInjection`): singletons and transients, created on first use, with clear errors
+for missing registrations and dependency cycles. The configuration file decides which
+implementations are registered, so the behaviour changes without changing code:
+
+| Setting              | Effect                                                              |
+|----------------------|---------------------------------------------------------------------|
+| `source.format`      | `csv` → `CsvSource`, `json` → `JsonSource`                          |
+| `cache.enabled`      | wraps each DAO in `CachingProductDao`                                |
+| `log.enabled`        | wraps the service in `LoggingProductService`                        |
+| `log.file`           | where the operation log is written (`logs/operations.log`)           |
+| `stock.lowThreshold` | quantity at or below which `stats` reports low stock                |
+
+### Operation log
+
+With `log.enabled=true` every service call is appended to `logs/operations.log` next to the
+application, for example:
+
+```
+2026-12-07 16:29:32 | Search(category=Science, price=10;30; sort=Id Ascending) | OK, 2 result(s) | 17 ms
+2026-12-07 16:29:32 | Search(price=-5;; sort=Id Ascending) | FAILED, ValidationException: Price cannot be negative. | 0 ms
+```
+
+The log is a decorator around `IProductService`, so the service itself contains no logging code.
 
 ### Data files
 

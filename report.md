@@ -89,6 +89,14 @@ Main (Program, Startup, configuration)
 - CI now also runs on Windows and plays a scripted session of 30+ commands against the real
   application for both CSV and JSON data.
 
+### 07 Dec 2026 — bonus features
+- `LoggingProductService`: decorator that records every service call (arguments, result,
+  duration, failures) through `IOperationLog`; `FileOperationLog` writes it to a file and
+  switches itself off with a warning if the file cannot be written.
+- `DependencyContainer`: hand-written DI container (singleton, transient, instance;
+  missing-registration and cycle detection). `Startup` now builds every layer through it.
+- New settings `log.enabled` and `log.file`.
+
 ### Implemented ideas from "Ideas Worth Implementing"
 | Idea                                                   | Where                                            |
 |--------------------------------------------------------|--------------------------------------------------|
@@ -98,6 +106,8 @@ Main (Program, Startup, configuration)
 | Decorator for extra logic                              | `CachingProductDao` wraps any `IProductDao`      |
 | One class per command, dictionary from name to command | `Controller/Commands`, `CommandProvider`         |
 | Configuration file choosing implementations            | `Resources/*.properties`, `Startup`              |
+| Decorator for a cross-cutting concern (logging)        | `Service/Logging/LoggingProductService`           |
+| Custom DI container instantiating the components       | `Main/DependencyInjection/DependencyContainer`     |
 
 ### Problems and solutions
 - Windows Smart App Control blocks running freshly built unsigned DLLs on the development

@@ -2,7 +2,9 @@ using PrintedProductsWarehouse.DAL.Dao;
 using PrintedProductsWarehouse.Main;
 using PrintedProductsWarehouse.Main.Config;
 using PrintedProductsWarehouse.Service;
+using PrintedProductsWarehouse.Service.Logging;
 using PrintedProductsWarehouse.Service.Models;
+using PrintedProductsWarehouse.View.Factory;
 using PrintedProductsWarehouse.Tests.TestDoubles;
 
 namespace PrintedProductsWarehouse.Tests.Main;
@@ -95,6 +97,47 @@ public class IntegrationTests
         new Startup(config, BaseDirectory).CreateView(console).Start();
 
         Assert.That(console.Output, Does.Contain("Error: Operation failed: Cannot read the inventory: Data file not found"));
+    }
+
+    [Test]
+    public void LoggingEnabled_WritesOperationLog()
+    {
+        var logFile = Path.Combine(Path.GetTempPath(), $"ppw-ops-{Guid.NewGuid():N}.log");
+        var config = LoadConfiguration("app") with { LogEnabled = true, LogFile = logFile };
+
+        try
+        {
+            new Startup(config, BaseDirectory).CreateView(new FakeConsole("find author=tolkien", "show XX-1", "exit")).Start();
+
+            var records = File.ReadAllLines(logFile);
+            Assert.Multiple(() =>
+            {
+                Assert.That(records, Has.Length.EqualTo(2));
+                Assert.That(records[0], Does.Contain("Search(author=tolkien; sort=Id Ascending) | OK, 1 result(s)"));
+                Assert.That(records[1], Does.Contain("GetById(XX-1) | OK, not found"));
+            });
+        }
+        finally
+        {
+            File.Delete(logFile);
+        }
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void Container_ResolvesEveryLayer(bool logEnabled)
+    {
+        var config = LoadConfiguration("app") with { LogEnabled = logEnabled };
+        var container = new Startup(config, BaseDirectory).CreateContainer(new FakeConsole());
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(container.Resolve<IProductService>(), logEnabled
+                ? Is.InstanceOf<LoggingProductService>()
+                : Is.InstanceOf<ProductService>());
+            Assert.That(container.Resolve<IViewFactory>().CreateView(), Is.Not.Null);
+            Assert.That(container.IsRegistered<IOperationLog>(), Is.EqualTo(logEnabled));
+        });
     }
 
     private static string Describe(PrintedProductsWarehouse.Service.Dto.ProductDto p) =>
