@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PrintedProductsWarehouse.Main</RootNamespace>
+    <AssemblyName>PrintedProductsWarehouse</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PrintedProductsWarehouse.DAL\PrintedProductsWarehouse.DAL.csproj" />
+    <ProjectReference Include="..\PrintedProductsWarehouse.Service\PrintedProductsWarehouse.Service.csproj" />
+    <ProjectReference Include="..\PrintedProductsWarehouse.Controller\PrintedProductsWarehouse.Controller.csproj" />
+    <ProjectReference Include="..\PrintedProductsWarehouse.View\PrintedProductsWarehouse.View.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Resources\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Data\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

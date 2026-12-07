@@ -1,0 +1,19 @@
+Id;Title;Category;Publisher;Price;Quantity;Year;Author;Isbn;Pages;Cover
+BK-0001;Clean Code;Technology;Prentice Hall;35.50;12;2008;Robert C. Martin;978-0132350884;464;Paperback
+BK-0002;The Pragmatic Programmer;Technology;Addison-Wesley;42.00;7;2019;Andrew Hunt, David Thomas;978-0135957059;352;Hardcover
+BK-0003;Design Patterns;Technology;Addison-Wesley;54.99;4;1994;Erich Gamma et al.;978-0201633610;395;Hardcover
+BK-0004;C# 12 in a Nutshell;Technology;O'Reilly Media;64.90;9;2023;Joseph Albahari;978-1098147440;1083;Paperback
+BK-0005;The Hobbit;Fiction;HarperCollins;15.00;0;1937;J. R. R. Tolkien;978-0261102217;310;Hardcover
+BK-0006;1984;Fiction;Secker & Warburg;12.40;25;1949;George Orwell;978-0451524935;328;Paperback
+BK-0007;War and Peace;Fiction;Penguin Classics;24.00;6;1869;Leo Tolstoy;978-0140447934;1440;Paperback
+BK-0008;The Little Prince;Children;Reynal & Hitchcock;9.99;40;1943;Antoine de Saint-Exupery;978-0156012195;96;Hardcover
+BK-0009;Harry Potter and the Philosopher's Stone;Children;Bloomsbury;18.75;15;1997;J. K. Rowling;978-0747532699;223;Hardcover
+BK-0010;A Brief History of Time;Science;Bantam;18.20;3;1988;Stephen Hawking;978-0553380163;212;Paperback
+BK-0011;Cosmos;Science;Random House;21.50;8;1980;Carl Sagan;978-0345539434;396;Paperback
+BK-0012;Sapiens;History;Harper;22.99;18;2014;Yuval Noah Harari;978-0062316097;464;Paperback
+BK-0013;Guns, Germs, and Steel;History;W. W. Norton;19.95;2;1997;Jared Diamond;978-0393317558;528;Paperback
+BK-0014;Thinking, Fast and Slow;Business;Farrar, Straus and Giroux;17.80;11;2011;Daniel Kahneman;978-0374533557;499;Paperback
+BK-0015;The Lean Startup;Business;Crown Business;26.00;5;2011;Eric Ries;978-0307887894;336;Hardcover
+BK-0016;English Grammar in Use;Education;Cambridge University Press;39.90;30;2019;Raymond Murphy;978-1108457651;394;Paperback
+BK-0017;Calculus;Education;Cengage Learning;89.00;1;2015;James Stewart;978-1285740621;1368;Hardcover
+BK-0018;Atomic Habits;Lifestyle;Avery;16.20;22;2018;James Clear;978-0735211292;320;Hardcover

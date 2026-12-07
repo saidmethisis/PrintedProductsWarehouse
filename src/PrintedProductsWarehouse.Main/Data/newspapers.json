@@ -1,0 +1,79 @@
+[
+    {
+        "id":  "NP-0001",
+        "title":  "The Times",
+        "category":  "News",
+        "publisher":  "Times Media",
+        "price":  2.50,
+        "quantity":  100,
+        "issueDate":  "2026-12-01",
+        "periodicity":  "Daily",
+        "language":  "English"
+    },
+    {
+        "id":  "NP-0002",
+        "title":  "Financial Times",
+        "category":  "Business",
+        "publisher":  "Nikkei",
+        "price":  4.00,
+        "quantity":  60,
+        "issueDate":  "2026-12-01",
+        "periodicity":  "Daily",
+        "language":  "English"
+    },
+    {
+        "id":  "NP-0003",
+        "title":  "The Guardian Weekly",
+        "category":  "News",
+        "publisher":  "Guardian Media Group",
+        "price":  5.50,
+        "quantity":  18,
+        "issueDate":  "2026-11-27",
+        "periodicity":  "Weekly",
+        "language":  "English"
+    },
+    {
+        "id":  "NP-0004",
+        "title":  "Le Monde",
+        "category":  "News",
+        "publisher":  "Groupe Le Monde",
+        "price":  3.20,
+        "quantity":  2,
+        "issueDate":  "2026-12-01",
+        "periodicity":  "Daily",
+        "language":  "French"
+    },
+    {
+        "id":  "NP-0005",
+        "title":  "Die Zeit",
+        "category":  "News",
+        "publisher":  "Zeitverlag",
+        "price":  5.90,
+        "quantity":  9,
+        "issueDate":  "2026-11-26",
+        "periodicity":  "Weekly",
+        "language":  "German"
+    },
+    {
+        "id":  "NP-0006",
+        "title":  "Kommersant",
+        "category":  "Business",
+        "publisher":  "Kommersant Publishing",
+        "price":  1.80,
+        "quantity":  0,
+        "issueDate":  "2026-11-30",
+        "periodicity":  "Daily",
+        "language":  "Russian"
+    },
+    {
+        "id":  "NP-0007",
+        "title":  "Xalq so\u0027zi",
+        "category":  "News",
+        "publisher":  "Xalq so\u0027zi Editorial",
+        "price":  0.90,
+        "quantity":  75,
+        "issueDate":  "2026-12-01",
+        "periodicity":  "Daily",
+        "language":  "Uzbek"
+    }
+]

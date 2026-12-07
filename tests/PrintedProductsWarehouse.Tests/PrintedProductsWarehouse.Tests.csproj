@@ -19,6 +19,8 @@
     <ProjectReference Include="..\..\src\PrintedProductsWarehouse.DAL\PrintedProductsWarehouse.DAL.csproj" />
     <ProjectReference Include="..\..\src\PrintedProductsWarehouse.Service\PrintedProductsWarehouse.Service.csproj" />
     <ProjectReference Include="..\..\src\PrintedProductsWarehouse.Controller\PrintedProductsWarehouse.Controller.csproj" />
+    <ProjectReference Include="..\..\src\PrintedProductsWarehouse.View\PrintedProductsWarehouse.View.csproj" />
+    <ProjectReference Include="..\..\src\PrintedProductsWarehouse.Main\PrintedProductsWarehouse.Main.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,10 @@
+Id;Title;Category;Publisher;Price;Quantity;Year;Issue;Periodicity
+MG-0001;National Geographic;Science;National Geographic Partners;7.99;40;2026;11;Monthly
+MG-0002;Scientific American;Science;Springer Nature;6.99;14;2026;10;Monthly
+MG-0003;Forbes;Business;Forbes Media;9.50;25;2026;6;Monthly
+MG-0004;The Economist;Business;The Economist Group;8.00;3;2026;48;Weekly
+MG-0005;Wired;Technology;Conde Nast;5.99;0;2026;11;Monthly
+MG-0006;Time;News;Time USA;6.50;20;2026;45;Weekly
+MG-0007;Vogue;Lifestyle;Conde Nast;8.99;12;2026;12;Monthly
+MG-0008;History Today;History;History Today Ltd;7.25;5;2026;4;Quarterly
+MG-0009;Kids Discover;Children;Kids Discover LLC;4.50;35;2026;9;Monthly

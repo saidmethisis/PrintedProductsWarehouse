@@ -1,0 +1,101 @@
+[
+    {
+        "id":  "MG-0001",
+        "title":  "National Geographic",
+        "category":  "Science",
+        "publisher":  "National Geographic Partners",
+        "year":  2026,
+        "price":  7.99,
+        "quantity":  40,
+        "issueNumber":  11,
+        "periodicity":  "Monthly"
+    },
+    {
+        "id":  "MG-0002",
+        "title":  "Scientific American",
+        "category":  "Science",
+        "publisher":  "Springer Nature",
+        "year":  2026,
+        "price":  6.99,
+        "quantity":  14,
+        "issueNumber":  10,
+        "periodicity":  "Monthly"
+    },
+    {
+        "id":  "MG-0003",
+        "title":  "Forbes",
+        "category":  "Business",
+        "publisher":  "Forbes Media",
+        "year":  2026,
+        "price":  9.50,
+        "quantity":  25,
+        "issueNumber":  6,
+        "periodicity":  "Monthly"
+    },
+    {
+        "id":  "MG-0004",
+        "title":  "The Economist",
+        "category":  "Business",
+        "publisher":  "The Economist Group",
+        "year":  2026,
+        "price":  8.00,
+        "quantity":  3,
+        "issueNumber":  48,
+        "periodicity":  "Weekly"
+    },
+    {
+        "id":  "MG-0005",
+        "title":  "Wired",
+        "category":  "Technology",
+        "publisher":  "Conde Nast",
+        "year":  2026,
+        "price":  5.99,
+        "quantity":  0,
+        "issueNumber":  11,
+        "periodicity":  "Monthly"
+    },
+    {
+        "id":  "MG-0006",
+        "title":  "Time",
+        "category":  "News",
+        "publisher":  "Time USA",
+        "year":  2026,
+        "price":  6.50,
+        "quantity":  20,
+        "issueNumber":  45,
+        "periodicity":  "Weekly"
+    },
+    {
+        "id":  "MG-0007",
+        "title":  "Vogue",
+        "category":  "Lifestyle",
+        "publisher":  "Conde Nast",
+        "year":  2026,
+        "price":  8.99,
+        "quantity":  12,
+        "issueNumber":  12,
+        "periodicity":  "Monthly"
+    },
+    {
+        "id":  "MG-0008",
+        "title":  "History Today",
+        "category":  "History",
+        "publisher":  "History Today Ltd",
+        "year":  2026,
+        "price":  7.25,
+        "quantity":  5,
+        "issueNumber":  4,
+        "periodicity":  "Quarterly"
+    },
+    {
+        "id":  "MG-0009",
+        "title":  "Kids Discover",
+        "category":  "Children",
+        "publisher":  "Kids Discover LLC",
+        "year":  2026,
+        "price":  4.50,
+        "quantity":  35,
+        "issueNumber":  9,
+        "periodicity":  "Monthly"
+    }
+]

@@ -1,0 +1,8 @@
+Id;Title;Category;Publisher;Price;Quantity;IssueDate;Periodicity;Language
+NP-0001;The Times;News;Times Media;2.50;100;2026-12-01;Daily;English
+NP-0002;Financial Times;Business;Nikkei;4.00;60;2026-12-01;Daily;English
+NP-0003;The Guardian Weekly;News;Guardian Media Group;5.50;18;2026-11-27;Weekly;English
+NP-0004;Le Monde;News;Groupe Le Monde;3.20;2;2026-12-01;Daily;French
+NP-0005;Die Zeit;News;Zeitverlag;5.90;9;2026-11-26;Weekly;German
+NP-0006;Kommersant;Business;Kommersant Publishing;1.80;0;2026-11-30;Daily;Russian
+NP-0007;Xalq so'zi;News;Xalq so'zi Editorial;0.90;75;2026-12-01;Daily;Uzbek
