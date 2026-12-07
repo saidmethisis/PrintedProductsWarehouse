@@ -30,12 +30,12 @@ quantity and type-specific fields).
 | Stage | Content                                                              | Planned        | Status |
 |-------|----------------------------------------------------------------------|----------------|--------|
 | 1     | Task clarification, repository, solution skeleton, report            | 07 Dec         | done   |
-| 2     | Domain layer: entities, value objects, predicates + tests            | 07 Dec         |        |
-| 3     | Data access layer: CSV/JSON sources, DAO, DAO factory, cache + tests | 08 Dec         |        |
-| 4     | Service layer: search, sorting, validation, DTOs + tests             | 09 Dec         |        |
-| 5     | Controller layer: request parsing, commands + tests                  | 10 Dec         |        |
-| 6     | Presentation layer: console view, table rendering + tests            | 11 Dec         |        |
-| 7     | Integration: Program, Startup, configuration + integration tests     | 12 Dec         |        |
+| 2     | Domain layer: entities, value objects, predicates + tests            | 07 Dec         | done   |
+| 3     | Data access layer: CSV/JSON sources, DAO, DAO factory, cache + tests | 08 Dec         | done   |
+| 4     | Service layer: search, sorting, validation, DTOs + tests             | 09 Dec         | done   |
+| 5     | Controller layer: request parsing, commands + tests                  | 10 Dec         | done   |
+| 6     | Presentation layer: console view, table rendering + tests            | 11 Dec         | done   |
+| 7     | Integration: Program, Startup, configuration + integration tests     | 12 Dec         | done   |
 | 8     | Polishing, README, final review, presentation script                 | 13 – 19 Dec    |        |
 | 9     | Final commit (7+ days before the deadline)                           | by 20 Dec      |        |
 
@@ -58,3 +58,34 @@ Main (Program, Startup, configuration)
 ### 07 Dec 2026
 - Requirements analysed, work plan written.
 - Git repository and solution skeleton created.
+- **Domain:** abstract `PrintedProduct` with `Book`, `Magazine`, `Newspaper`; validation in
+  constructors; `Range<T>`; predicates (specification pattern) with `And`/`Or`/`Not`.
+- **DAL:** `ISource<T>` with two interchangeable implementations — `CsvSource<T>` (lazy,
+  line-by-line, errors with file and line number) and `JsonSource<T>`; `ProductDao<T>` checks
+  for duplicate IDs; `CachingProductDao<T>` decorator with invalidation; `DaoFactory`.
+- **Service:** `ProductService` searches by any combination of criteria, sorts by any field,
+  validates business rules (`ValidationException`), wraps data errors (`ServiceException`),
+  returns DTOs; works with every registered product type without changes (open/closed).
+- **Controller:** quote-aware input tokenizer, `key=value` arguments, ranges (`10;50`, `10;`,
+  `;50`), command pattern (`help`, `list`, `find`, `show`, `stats`, `reload`, `exit`), common
+  error handling in a base command, front controller that never throws.
+- **View:** `ConsoleView` with start screen (name, version, date, developer), table and detail
+  rendering, coloured output through the `IConsole` abstraction.
+- **Main:** configuration in a properties file (CSV or JSON data, cache, low-stock threshold),
+  `Startup` as composition root.
+- **Tests:** NUnit tests for every layer plus end-to-end sessions over the shipped data.
+- **CI:** GitHub Actions builds and tests every push.
+
+### Implemented ideas from "Ideas Worth Implementing"
+| Idea                                                   | Where                                            |
+|--------------------------------------------------------|--------------------------------------------------|
+| Interchangeable data formats (CSV, JSON)               | `DAL/Sources`, `source.format` setting           |
+| In-memory cache with refresh strategy                  | `CachingProductDao`, `reload` command            |
+| DTOs for the UI with mapping methods                   | `Service/Dto`, `ProductMapper`                   |
+| Decorator for extra logic                              | `CachingProductDao` wraps any `IProductDao`      |
+| One class per command, dictionary from name to command | `Controller/Commands`, `CommandProvider`         |
+| Configuration file choosing implementations            | `Resources/*.properties`, `Startup`              |
+
+### Problems and solutions
+- Windows Smart App Control blocks running freshly built unsigned DLLs on the development
+  machine. Tests are additionally run in GitHub Actions on every push.
