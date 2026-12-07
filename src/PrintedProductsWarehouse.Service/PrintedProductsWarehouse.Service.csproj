@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PrintedProductsWarehouse.Service</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PrintedProductsWarehouse.DAL\PrintedProductsWarehouse.DAL.csproj" />
+  </ItemGroup>
+
+</Project>
