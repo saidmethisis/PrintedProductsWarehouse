@@ -27,17 +27,17 @@ quantity and type-specific fields).
 
 ## 2. Work plan
 
-| Stage | Content                                                              | Planned        | Status |
-|-------|----------------------------------------------------------------------|----------------|--------|
-| 1     | Task clarification, repository, solution skeleton, report            | 07 Dec         | done   |
-| 2     | Domain layer: entities, value objects, predicates + tests            | 07 Dec         | done   |
-| 3     | Data access layer: CSV/JSON sources, DAO, DAO factory, cache + tests | 08 Dec         | done   |
-| 4     | Service layer: search, sorting, validation, DTOs + tests             | 09 Dec         | done   |
-| 5     | Controller layer: request parsing, commands + tests                  | 10 Dec         | done   |
-| 6     | Presentation layer: console view, table rendering + tests            | 11 Dec         | done   |
-| 7     | Integration: Program, Startup, configuration + integration tests     | 12 Dec         | done   |
-| 8     | Polishing, README, final review, presentation script                 | 13 – 19 Dec    |        |
-| 9     | Final commit (7+ days before the deadline)                           | by 20 Dec      |        |
+| Stage | Content                                                              | Planned        | Status          |
+|-------|----------------------------------------------------------------------|----------------|-----------------|
+| 1     | Task clarification, repository, solution skeleton, report            | 07 Dec         | done (07 Dec)   |
+| 2     | Domain layer: entities, value objects, predicates + tests            | 07 Dec         | done (07 Dec)   |
+| 3     | Data access layer: CSV/JSON sources, DAO, DAO factory, cache + tests | 08 Dec         | done (07 Dec)   |
+| 4     | Service layer: search, sorting, validation, DTOs + tests             | 09 Dec         | done (07 Dec)   |
+| 5     | Controller layer: request parsing, commands + tests                  | 10 Dec         | done (07 Dec)   |
+| 6     | Presentation layer: console view, table rendering + tests            | 11 Dec         | done (07 Dec)   |
+| 7     | Integration: Program, Startup, configuration + integration tests     | 12 Dec         | done (07 Dec)   |
+| 8     | Polishing, README, final review, presentation script                 | 13 – 19 Dec    | in progress     |
+| 9     | Final commit (7+ days before the deadline)                           | by 20 Dec      |                 |
 
 ## 3. Architecture
 
@@ -75,6 +75,19 @@ Main (Program, Startup, configuration)
   `Startup` as composition root.
 - **Tests:** NUnit tests for every layer plus end-to-end sessions over the shipped data.
 - **CI:** GitHub Actions builds and tests every push.
+
+### 07 Dec 2026 — review
+- Independent code review against the evaluation criteria (coupling, duplication, naming,
+  exception handling, tests).
+- Fixed: enum values such as `category=science,education` were silently combined into a
+  wrong value; all text parsing now goes through one `InvariantParser`.
+- Fixed: `instock=no` was ignored; it now finds out-of-stock products.
+- JSON records with missing properties are rejected, as in CSV.
+- Removed duplicated code: base classes for text/range predicates, composite predicates,
+  file sources and DAOs; shared "no parameters" check for commands.
+- A service test no longer computes its expected values with production code.
+- CI now also runs on Windows and plays a scripted session of 30+ commands against the real
+  application for both CSV and JSON data.
 
 ### Implemented ideas from "Ideas Worth Implementing"
 | Idea                                                   | Where                                            |
