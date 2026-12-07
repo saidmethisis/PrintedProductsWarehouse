@@ -11,23 +11,13 @@ using PrintedProductsWarehouse.Service.Sorting;
 
 namespace PrintedProductsWarehouse.Service;
 
-/// <summary>
-/// Inventory operations over every product type configured in the DAO factory.
-/// New product types need no changes here: the service works with all registered DAOs.
-/// </summary>
 public sealed class ProductService : IProductService
 {
-    /// <summary>Default quantity at or below which a product counts as low on stock.</summary>
     public const int DefaultLowStockThreshold = 5;
 
     private readonly IDaoFactory daoFactory;
     private readonly int lowStockThreshold;
 
-    /// <summary>
-    /// Creates the service.
-    /// </summary>
-    /// <param name="daoFactory">Provides the DAOs.</param>
-    /// <param name="lowStockThreshold">Quantity at or below which a product counts as low on stock.</param>
     public ProductService(IDaoFactory daoFactory, int lowStockThreshold = DefaultLowStockThreshold)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(lowStockThreshold);
@@ -36,14 +26,12 @@ public sealed class ProductService : IProductService
         this.lowStockThreshold = lowStockThreshold;
     }
 
-    /// <inheritdoc />
     public IReadOnlyList<ProductDto> GetAll(SortOptions sort)
     {
         ArgumentNullException.ThrowIfNull(sort);
         return ToDtos(LoadAll(), sort);
     }
 
-    /// <inheritdoc />
     public IReadOnlyList<ProductDto> Search(SearchCriteria criteria, SortOptions sort)
     {
         ArgumentNullException.ThrowIfNull(criteria);
@@ -56,7 +44,6 @@ public sealed class ProductService : IProductService
         return ToDtos(found, sort);
     }
 
-    /// <inheritdoc />
     public ProductDto? GetById(string id)
     {
         if (string.IsNullOrWhiteSpace(id))
@@ -70,7 +57,6 @@ public sealed class ProductService : IProductService
         return found.Count == 0 ? null : ProductMapper.ToDto(found[0]);
     }
 
-    /// <inheritdoc />
     public InventorySummaryDto GetSummary()
     {
         var products = LoadAll();
@@ -91,7 +77,6 @@ public sealed class ProductService : IProductService
             ByType: byType);
     }
 
-    /// <inheritdoc />
     public int Reload()
     {
         daoFactory.InvalidateCaches();
@@ -193,10 +178,6 @@ public sealed class ProductService : IProductService
     private IReadOnlyList<PrintedProduct> LoadAll() =>
         Query(daos => daos.SelectMany(dao => dao.FindAll()));
 
-    /// <summary>
-    /// Runs a query over all DAOs, translating data access errors and checking
-    /// that IDs are unique across product types.
-    /// </summary>
     private IReadOnlyList<PrintedProduct> Query(
         Func<IReadOnlyList<IProductDao<PrintedProduct>>, IEnumerable<PrintedProduct>> query)
     {

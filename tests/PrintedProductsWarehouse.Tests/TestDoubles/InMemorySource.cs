@@ -4,9 +4,6 @@ using PrintedProductsWarehouse.Domain.Entities;
 
 namespace PrintedProductsWarehouse.Tests.TestDoubles;
 
-/// <summary>
-/// Source backed by a list; counts how many times it was read and can simulate a failure.
-/// </summary>
 internal sealed class InMemorySource<T>(IEnumerable<T> items, string location = "in-memory") : ISource<T>
     where T : PrintedProduct
 {

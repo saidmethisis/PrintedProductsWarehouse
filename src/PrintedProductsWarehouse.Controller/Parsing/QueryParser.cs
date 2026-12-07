@@ -3,28 +3,17 @@ using PrintedProductsWarehouse.Service.Models;
 
 namespace PrintedProductsWarehouse.Controller.Parsing;
 
-/// <summary>
-/// Builds search criteria and sort options from command arguments.
-/// </summary>
 public static class QueryParser
 {
-    /// <summary>Key of the sort field parameter.</summary>
     public const string SortKey = "sort";
 
-    /// <summary>Key of the sort direction parameter.</summary>
     public const string OrderKey = "order";
 
-    /// <summary>Keys of the filter parameters.</summary>
     public static IReadOnlyList<string> FilterKeys { get; } =
         ["id", "title", "author", "publisher", "type", "category", "price", "qty", "year", "instock"];
 
-    /// <summary>Keys of the sorting parameters.</summary>
     public static IReadOnlyList<string> SortKeys { get; } = [SortKey, OrderKey];
 
-    /// <summary>
-    /// Builds search criteria from the filter parameters that were given.
-    /// </summary>
-    /// <exception cref="InvalidRequestException">When a value cannot be parsed.</exception>
     public static SearchCriteria ParseCriteria(CommandArguments arguments)
     {
         ArgumentNullException.ThrowIfNull(arguments);
@@ -44,10 +33,6 @@ public static class QueryParser
         };
     }
 
-    /// <summary>
-    /// Builds sort options; missing values default to ID and ascending order.
-    /// </summary>
-    /// <exception cref="InvalidRequestException">When a value cannot be parsed.</exception>
     public static SortOptions ParseSort(CommandArguments arguments)
     {
         ArgumentNullException.ThrowIfNull(arguments);

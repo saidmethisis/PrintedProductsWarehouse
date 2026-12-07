@@ -5,10 +5,6 @@ using PrintedProductsWarehouse.View.Rendering;
 
 namespace PrintedProductsWarehouse.View;
 
-/// <summary>
-/// Console user interface: shows the start screen, reads commands, passes them to the
-/// controller and prints the responses. Knows nothing about services or data.
-/// </summary>
 public sealed class ConsoleView : IView
 {
     private const string Prompt = "warehouse> ";
@@ -19,9 +15,6 @@ public sealed class ConsoleView : IView
     private readonly ApplicationInfo info;
     private readonly ResponseRenderer renderer;
 
-    /// <summary>
-    /// Creates the view.
-    /// </summary>
     public ConsoleView(IController controller, IConsole console, ApplicationInfo info)
     {
         this.controller = controller ?? throw new ArgumentNullException(nameof(controller));
@@ -30,7 +23,6 @@ public sealed class ConsoleView : IView
         renderer = new ResponseRenderer(console);
     }
 
-    /// <inheritdoc />
     public void Start()
     {
         ShowBanner();

@@ -2,9 +2,6 @@ using PrintedProductsWarehouse.Domain.Entities;
 
 namespace PrintedProductsWarehouse.Tests.TestDoubles;
 
-/// <summary>
-/// Builders and a fixed data set used across the tests.
-/// </summary>
 internal static class TestProducts
 {
     public static Book Book(

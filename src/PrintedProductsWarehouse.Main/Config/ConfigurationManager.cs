@@ -2,11 +2,6 @@ using PrintedProductsWarehouse.Domain.Parsing;
 
 namespace PrintedProductsWarehouse.Main.Config;
 
-/// <summary>
-/// Reads <see cref="AppConfiguration"/> from a properties file: one <c>key=value</c> per line,
-/// lines starting with <c>#</c> are comments. Unknown keys and invalid values are reported as errors,
-/// so a typo in the configuration never goes unnoticed.
-/// </summary>
 public static class ConfigurationManager
 {
     private delegate AppConfiguration Setter(AppConfiguration config, string value);
@@ -29,10 +24,6 @@ public static class ConfigurationManager
         ["log.file"] = (c, v) => c with { LogFile = v },
     };
 
-    /// <summary>
-    /// Reads the configuration from a file.
-    /// </summary>
-    /// <exception cref="ConfigurationException">When the file is missing, unreadable or invalid.</exception>
     public static AppConfiguration Load(string path)
     {
         if (!File.Exists(path))
@@ -53,12 +44,6 @@ public static class ConfigurationManager
         return Parse(lines, Path.GetFileName(path));
     }
 
-    /// <summary>
-    /// Builds the configuration from the lines of a properties file.
-    /// </summary>
-    /// <param name="lines">Lines of the file.</param>
-    /// <param name="sourceName">Name used in error messages.</param>
-    /// <exception cref="ConfigurationException">When a line is invalid.</exception>
     public static AppConfiguration Parse(IEnumerable<string> lines, string sourceName = "configuration")
     {
         ArgumentNullException.ThrowIfNull(lines);

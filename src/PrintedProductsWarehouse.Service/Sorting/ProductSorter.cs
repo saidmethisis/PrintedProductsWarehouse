@@ -3,17 +3,10 @@ using PrintedProductsWarehouse.Service.Models;
 
 namespace PrintedProductsWarehouse.Service.Sorting;
 
-/// <summary>
-/// Orders products by the requested field. Ties are broken by ID so the order is always stable.
-/// </summary>
 public static class ProductSorter
 {
     private static readonly StringComparer TextComparer = StringComparer.OrdinalIgnoreCase;
 
-    /// <summary>
-    /// Returns the products in the requested order.
-    /// </summary>
-    /// <exception cref="ArgumentOutOfRangeException">When the sort field is not supported.</exception>
     public static IReadOnlyList<PrintedProduct> Sort(IEnumerable<PrintedProduct> products, SortOptions options)
     {
         ArgumentNullException.ThrowIfNull(products);

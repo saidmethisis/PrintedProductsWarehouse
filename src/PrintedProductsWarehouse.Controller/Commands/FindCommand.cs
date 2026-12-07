@@ -3,14 +3,10 @@ using PrintedProductsWarehouse.Service;
 
 namespace PrintedProductsWarehouse.Controller.Commands;
 
-/// <summary>
-/// Searches products by any combination of filters.
-/// </summary>
 public sealed class FindCommand(IProductService service) : ServiceCommand(service)
 {
     private static readonly string[] AllowedKeys = [.. QueryParser.FilterKeys, .. QueryParser.SortKeys];
 
-    /// <inheritdoc />
     public override CommandInfo Info { get; } = new(
         "find",
         "find <filter=value>... [sort=field] [order=asc|desc]",
@@ -18,7 +14,6 @@ public sealed class FindCommand(IProductService service) : ServiceCommand(servic
         "Ranges: price=10;50, price=10; (from), price=;50 (up to), year=2020 (exact). " +
         "Text with spaces in quotes: title=\"war and peace\".");
 
-    /// <inheritdoc />
     protected override Response ExecuteCore(Request request)
     {
         var arguments = CommandArguments.Parse(request.Parameters, AllowedKeys);

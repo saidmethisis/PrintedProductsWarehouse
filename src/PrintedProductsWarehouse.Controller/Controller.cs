@@ -4,26 +4,20 @@ using PrintedProductsWarehouse.Service.Factory;
 
 namespace PrintedProductsWarehouse.Controller;
 
-/// <summary>
-/// Front controller: parses input, picks the command and returns its response.
-/// </summary>
 public sealed class Controller : IController
 {
     private readonly CommandProvider provider;
 
-    /// <summary>Creates a controller whose commands use services from the factory.</summary>
     public Controller(IServiceFactory serviceFactory)
         : this(new CommandProvider(serviceFactory ?? throw new ArgumentNullException(nameof(serviceFactory))))
     {
     }
 
-    /// <summary>Creates a controller over a ready command provider.</summary>
     public Controller(CommandProvider provider)
     {
         this.provider = provider ?? throw new ArgumentNullException(nameof(provider));
     }
 
-    /// <inheritdoc />
     public Request GetRequest(string? input)
     {
         var tokens = InputTokenizer.Tokenize(input);
@@ -32,7 +26,6 @@ public sealed class Controller : IController
             : new Request(tokens[0], tokens.Skip(1));
     }
 
-    /// <inheritdoc />
     public Response Execute(Request request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -53,7 +46,6 @@ public sealed class Controller : IController
         }
     }
 
-    /// <inheritdoc />
     public Response Execute(string? input)
     {
         Request request;

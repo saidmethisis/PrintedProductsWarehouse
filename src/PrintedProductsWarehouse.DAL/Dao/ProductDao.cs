@@ -3,22 +3,16 @@ using PrintedProductsWarehouse.Domain.Entities;
 
 namespace PrintedProductsWarehouse.DAL.Dao;
 
-/// <summary>
-/// DAO that reads products from an <see cref="ISource{T}"/> and checks that identifiers are unique.
-/// </summary>
-/// <typeparam name="T">Type of product.</typeparam>
 public sealed class ProductDao<T> : ProductDaoBase<T>
     where T : PrintedProduct
 {
     private readonly ISource<T> source;
 
-    /// <summary>Creates a DAO over the source.</summary>
     public ProductDao(ISource<T> source)
     {
         this.source = source ?? throw new ArgumentNullException(nameof(source));
     }
 
-    /// <inheritdoc />
     public override IReadOnlyList<T> FindAll()
     {
         var products = new List<T>();

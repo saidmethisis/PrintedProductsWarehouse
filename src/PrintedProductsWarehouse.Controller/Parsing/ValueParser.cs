@@ -4,18 +4,10 @@ using PrintedProductsWarehouse.Domain.ValueObjects;
 
 namespace PrintedProductsWarehouse.Controller.Parsing;
 
-/// <summary>
-/// Converts parameter values typed by the user into typed values.
-/// </summary>
 public static class ValueParser
 {
-    /// <summary>Separator between the bounds of a range.</summary>
     public const char RangeSeparator = ';';
 
-    /// <summary>
-    /// Parses an enum member by name, ignoring case.
-    /// </summary>
-    /// <exception cref="InvalidRequestException">When the text is not a member name.</exception>
     public static TEnum ParseEnum<TEnum>(string text, string parameterName)
         where TEnum : struct, Enum
     {
@@ -28,25 +20,12 @@ public static class ValueParser
             $"Invalid {parameterName} '{text}'. Use one of: {InvariantParser.DescribeNames<TEnum>().ToLowerInvariant()}.");
     }
 
-    /// <summary>
-    /// Parses a decimal range: <c>min;max</c>, <c>min;</c> (no upper bound), <c>;max</c> (lower bound 0)
-    /// or a single value (exact match). Both dot and comma are accepted as decimal separators.
-    /// </summary>
-    /// <exception cref="InvalidRequestException">When the text is not a valid range.</exception>
     public static Range<decimal> ParseDecimalRange(string text, string parameterName) =>
         ParseRange(text, parameterName, 0m, decimal.MaxValue, TryParseDecimal);
 
-    /// <summary>
-    /// Parses an integer range in the same forms as <see cref="ParseDecimalRange"/>.
-    /// </summary>
-    /// <exception cref="InvalidRequestException">When the text is not a valid range.</exception>
     public static Range<int> ParseIntRange(string text, string parameterName) =>
         ParseRange(text, parameterName, 0, int.MaxValue, TryParseInt);
 
-    /// <summary>
-    /// Parses <c>yes/no</c>, <c>true/false</c> or <c>1/0</c>.
-    /// </summary>
-    /// <exception cref="InvalidRequestException">When the text is not a recognised flag.</exception>
     public static bool ParseFlag(string text, string parameterName) => text.ToLowerInvariant() switch
     {
         "yes" or "true" or "1" => true,

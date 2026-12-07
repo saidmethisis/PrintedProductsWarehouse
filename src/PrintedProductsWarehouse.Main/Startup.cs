@@ -15,36 +15,19 @@ using PrintedProductsWarehouse.View.Factory;
 
 namespace PrintedProductsWarehouse.Main;
 
-/// <summary>
-/// Composition root: wires the layers together according to the configuration through a
-/// <see cref="DependencyContainer"/>. This is the only place that knows the concrete classes of every layer.
-/// </summary>
 public sealed class Startup
 {
     private readonly AppConfiguration configuration;
     private readonly string baseDirectory;
 
-    /// <summary>
-    /// Creates the startup.
-    /// </summary>
-    /// <param name="configuration">Application settings.</param>
-    /// <param name="baseDirectory">Folder that relative data paths start from.</param>
     public Startup(AppConfiguration configuration, string baseDirectory)
     {
         this.configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
         this.baseDirectory = baseDirectory ?? throw new ArgumentNullException(nameof(baseDirectory));
     }
 
-    /// <summary>
-    /// Builds every layer and returns the view, ready to start.
-    /// </summary>
     public IView CreateView(IConsole console) => CreateContainer(console).Resolve<IViewFactory>().CreateView();
 
-    /// <summary>
-    /// Registers the components of every layer in a dependency container. Each layer is built
-    /// from the one below it, and the configuration decides which implementations are used:
-    /// CSV or JSON sources, cached or direct DAOs, a plain or a logging service.
-    /// </summary>
     public DependencyContainer CreateContainer(IConsole console)
     {
         ArgumentNullException.ThrowIfNull(console);
@@ -71,10 +54,6 @@ public sealed class Startup
         return container;
     }
 
-    /// <summary>
-    /// Creates the DAO factory with a data source for every product type.
-    /// </summary>
-    /// <exception cref="ConfigurationException">When the data format is not supported.</exception>
     public DaoFactory CreateDaoFactory()
     {
         var factory = new DaoFactory(configuration.CacheEnabled);

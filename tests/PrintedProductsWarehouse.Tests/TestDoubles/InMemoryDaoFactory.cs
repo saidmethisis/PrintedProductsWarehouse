@@ -5,9 +5,6 @@ using PrintedProductsWarehouse.Domain.Entities;
 
 namespace PrintedProductsWarehouse.Tests.TestDoubles;
 
-/// <summary>
-/// DAO factory over in-memory sources; records cache invalidations.
-/// </summary>
 internal sealed class InMemoryDaoFactory : IDaoFactory
 {
     private readonly Dictionary<Type, IProductDao<PrintedProduct>> daos = [];

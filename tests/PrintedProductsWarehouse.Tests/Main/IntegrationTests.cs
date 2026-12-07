@@ -9,9 +9,6 @@ using PrintedProductsWarehouse.Tests.TestDoubles;
 
 namespace PrintedProductsWarehouse.Tests.Main;
 
-/// <summary>
-/// Runs the fully wired application over the real data files shipped with it.
-/// </summary>
 [TestFixture]
 public class IntegrationTests
 {

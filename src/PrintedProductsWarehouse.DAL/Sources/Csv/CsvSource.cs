@@ -2,34 +2,21 @@ using PrintedProductsWarehouse.Domain.Entities;
 
 namespace PrintedProductsWarehouse.DAL.Sources.Csv;
 
-/// <summary>
-/// Reads products from a text file with one record per line and fields separated by <c>;</c>.
-/// The first line is a header. Blank lines and lines starting with <c>#</c> are ignored.
-/// The file is read lazily, line by line, and closed when the enumeration ends.
-/// </summary>
-/// <typeparam name="T">Type of product in the file.</typeparam>
 public sealed class CsvSource<T> : FileSource<T>
     where T : PrintedProduct
 {
-    /// <summary>Field separator.</summary>
     public const char Delimiter = ';';
 
     private const string CommentPrefix = "#";
 
     private readonly IRecordParser<T> parser;
 
-    /// <summary>
-    /// Creates a CSV source.
-    /// </summary>
-    /// <param name="filePath">Path to the file.</param>
-    /// <param name="parser">Converts the fields of a line into a product.</param>
     public CsvSource(string filePath, IRecordParser<T> parser)
         : base(filePath)
     {
         this.parser = parser ?? throw new ArgumentNullException(nameof(parser));
     }
 
-    /// <inheritdoc />
     public override IEnumerator<T> GetEnumerator()
     {
         using var reader = Open(path => new StreamReader(path));

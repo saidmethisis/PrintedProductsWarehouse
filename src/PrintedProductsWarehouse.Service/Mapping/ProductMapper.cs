@@ -4,14 +4,8 @@ using PrintedProductsWarehouse.Service.Dto;
 
 namespace PrintedProductsWarehouse.Service.Mapping;
 
-/// <summary>
-/// Converts domain entities into DTOs for the upper layers.
-/// </summary>
 public static class ProductMapper
 {
-    /// <summary>
-    /// Maps a product with its type-specific details.
-    /// </summary>
     public static ProductDto ToDto(PrintedProduct product)
     {
         ArgumentNullException.ThrowIfNull(product);

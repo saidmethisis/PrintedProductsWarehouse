@@ -2,36 +2,19 @@ using System.Text;
 
 namespace PrintedProductsWarehouse.View.Rendering;
 
-/// <summary>
-/// Horizontal alignment of a table column.
-/// </summary>
 public enum Alignment
 {
     Left,
     Right,
 }
 
-/// <summary>
-/// Column of a <see cref="TextTable"/>.
-/// </summary>
-/// <param name="Header">Header text.</param>
-/// <param name="Alignment">Alignment of the cells.</param>
-/// <param name="MaxWidth">Longer cells are cut and end with "…".</param>
 public sealed record TableColumn(string Header, Alignment Alignment = Alignment.Left, int MaxWidth = 40);
 
-/// <summary>
-/// Formats rows as a plain-text table with a header and a separator line.
-/// </summary>
 public static class TextTable
 {
     private const string ColumnGap = "  ";
     private const char Ellipsis = '…';
 
-    /// <summary>
-    /// Formats the table.
-    /// </summary>
-    /// <returns>Header line, separator line and one line per row.</returns>
-    /// <exception cref="ArgumentException">When a row has a different number of cells than there are columns.</exception>
     public static IReadOnlyList<string> Format(IReadOnlyList<TableColumn> columns, IEnumerable<IReadOnlyList<string>> rows)
     {
         ArgumentNullException.ThrowIfNull(columns);

@@ -4,20 +4,15 @@ using PrintedProductsWarehouse.Service.Models;
 
 namespace PrintedProductsWarehouse.Controller.Commands;
 
-/// <summary>
-/// Shows every product, optionally only one type, in the selected order.
-/// </summary>
 public sealed class ListCommand(IProductService service) : ServiceCommand(service)
 {
     private static readonly string[] AllowedKeys = ["type", .. QueryParser.SortKeys];
 
-    /// <inheritdoc />
     public override CommandInfo Info { get; } = new(
         "list",
         "list [type=book|magazine|newspaper] [sort=id|title|type|category|publisher|year|price|qty] [order=asc|desc]",
         "Show all products in the selected order.");
 
-    /// <inheritdoc />
     protected override Response ExecuteCore(Request request)
     {
         var arguments = CommandArguments.Parse(request.Parameters, AllowedKeys);

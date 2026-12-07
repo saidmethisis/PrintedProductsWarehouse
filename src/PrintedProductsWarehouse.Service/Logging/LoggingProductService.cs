@@ -6,12 +6,6 @@ using PrintedProductsWarehouse.Service.Models;
 
 namespace PrintedProductsWarehouse.Service.Logging;
 
-/// <summary>
-/// Decorator that records every call to another <see cref="IProductService"/>: the operation,
-/// its arguments, the outcome and how long it took. Failures are recorded and then rethrown
-/// unchanged, so callers see exactly the same behaviour as without the decorator.
-/// The wrapped service stays focused on business rules.
-/// </summary>
 public sealed class LoggingProductService : IProductService
 {
     private const string TimestampFormat = "yyyy-MM-dd HH:mm:ss";
@@ -20,12 +14,6 @@ public sealed class LoggingProductService : IProductService
     private readonly IOperationLog log;
     private readonly TimeProvider clock;
 
-    /// <summary>
-    /// Wraps <paramref name="inner"/>.
-    /// </summary>
-    /// <param name="inner">Service that does the work.</param>
-    /// <param name="log">Where the records go.</param>
-    /// <param name="clock">Source of timestamps; the system clock when omitted.</param>
     public LoggingProductService(IProductService inner, IOperationLog log, TimeProvider? clock = null)
     {
         this.inner = inner ?? throw new ArgumentNullException(nameof(inner));
@@ -33,23 +21,18 @@ public sealed class LoggingProductService : IProductService
         this.clock = clock ?? TimeProvider.System;
     }
 
-    /// <inheritdoc />
     public IReadOnlyList<ProductDto> GetAll(SortOptions sort) =>
         Run($"GetAll({Describe(sort)})", () => inner.GetAll(sort), CountResults);
 
-    /// <inheritdoc />
     public IReadOnlyList<ProductDto> Search(SearchCriteria criteria, SortOptions sort) =>
         Run($"Search({Describe(criteria)}; {Describe(sort)})", () => inner.Search(criteria, sort), CountResults);
 
-    /// <inheritdoc />
     public ProductDto? GetById(string id) =>
         Run($"GetById({id})", () => inner.GetById(id), product => product is null ? "not found" : "found");
 
-    /// <inheritdoc />
     public InventorySummaryDto GetSummary() =>
         Run("GetSummary()", inner.GetSummary, summary => $"{summary.TotalTitles} title(s)");
 
-    /// <inheritdoc />
     public int Reload() =>
         Run("Reload()", inner.Reload, count => $"{count} product(s) loaded");
 
@@ -105,7 +88,6 @@ public sealed class LoggingProductService : IProductService
         return parts.Count == 0 ? "no filters" : string.Join(", ", parts);
     }
 
-    /// <summary>Writes a range the way the user types it: <c>min;max</c>, or <c>min;</c> without an upper bound.</summary>
     private static string? DescribeRange<T>(Range<T>? range, T unbounded)
         where T : IComparable<T> =>
         range is null

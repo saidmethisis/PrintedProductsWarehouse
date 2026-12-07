@@ -6,6 +6,5 @@ namespace PrintedProductsWarehouse.Service.Logging;
 /// </summary>
 public interface IOperationLog
 {
-    /// <summary>Stores one record.</summary>
     void Write(string message);
 }

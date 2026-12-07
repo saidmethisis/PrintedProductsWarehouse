@@ -5,6 +5,5 @@ namespace PrintedProductsWarehouse.Service.Factory;
 /// </summary>
 public interface IServiceFactory
 {
-    /// <summary>Returns the product service.</summary>
     IProductService CreateProductService();
 }

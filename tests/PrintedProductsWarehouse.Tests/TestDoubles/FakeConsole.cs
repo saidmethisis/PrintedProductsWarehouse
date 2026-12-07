@@ -3,9 +3,6 @@ using PrintedProductsWarehouse.View.Console;
 
 namespace PrintedProductsWarehouse.Tests.TestDoubles;
 
-/// <summary>
-/// Console with scripted input that records the output and its styles.
-/// </summary>
 internal sealed class FakeConsole(params string[] input) : IConsole
 {
     private readonly Queue<string> input = new(input);

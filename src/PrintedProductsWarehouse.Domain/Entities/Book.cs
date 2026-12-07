@@ -1,14 +1,7 @@
 namespace PrintedProductsWarehouse.Domain.Entities;
 
-/// <summary>
-/// A book: has an author, an ISBN, a page count and a cover type.
-/// </summary>
 public sealed class Book : PrintedProduct
 {
-    /// <summary>
-    /// Creates a book.
-    /// </summary>
-    /// <exception cref="ArgumentException">When any value is missing or out of range.</exception>
     public Book(
         string id,
         string title,
@@ -40,18 +33,13 @@ public sealed class Book : PrintedProduct
         CoverType = coverType;
     }
 
-    /// <summary>Author or authors of the book.</summary>
     public string Author { get; }
 
-    /// <summary>International Standard Book Number.</summary>
     public string Isbn { get; }
 
-    /// <summary>Number of pages.</summary>
     public int PageCount { get; }
 
-    /// <summary>Type of cover.</summary>
     public CoverType CoverType { get; }
 
-    /// <inheritdoc />
     public override ProductType Type => ProductType.Book;
 }

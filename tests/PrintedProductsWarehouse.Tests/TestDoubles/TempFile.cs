@@ -1,8 +1,5 @@
 namespace PrintedProductsWarehouse.Tests.TestDoubles;
 
-/// <summary>
-/// Temporary file that is deleted on dispose.
-/// </summary>
 internal sealed class TempFile : IDisposable
 {
     public TempFile(string content, string extension = ".csv")

@@ -6,9 +6,6 @@ using PrintedProductsWarehouse.View.Console;
 
 namespace PrintedProductsWarehouse.View.Rendering;
 
-/// <summary>
-/// Presents controller responses on the console.
-/// </summary>
 public sealed class ResponseRenderer
 {
     private static readonly CultureInfo Culture = CultureInfo.InvariantCulture;
@@ -27,15 +24,11 @@ public sealed class ResponseRenderer
 
     private readonly IConsole console;
 
-    /// <summary>Creates a renderer writing to the console.</summary>
     public ResponseRenderer(IConsole console)
     {
         this.console = console ?? throw new ArgumentNullException(nameof(console));
     }
 
-    /// <summary>
-    /// Writes the response in the form that suits its kind.
-    /// </summary>
     public void Render(Response response)
     {
         ArgumentNullException.ThrowIfNull(response);
