@@ -64,6 +64,28 @@ public class CommandTests
     }
 
     [Test]
+    public void List_TypeWithNoProducts_SaysNothingMatches()
+    {
+        var noNewspapers = new ProductService(new InMemoryDaoFactory(newspapers: []));
+
+        var response = new ListCommand(noNewspapers).Execute(new Request("list", ["type=newspaper"]));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(response.Products, Is.Empty);
+            Assert.That(response.Message, Does.Contain("No products match"));
+        });
+    }
+
+    [Test]
+    public void Find_OutOfStock_ReturnsOnlyEmptyStock()
+    {
+        var response = new FindCommand(service).Execute(new Request("find", ["instock=no"]));
+
+        Assert.That(response.Products.Select(p => p.Id), Is.EqualTo(new[] { "BK-0002" }));
+    }
+
+    [Test]
     public void List_EmptyInventory_SaysSo()
     {
         var empty = new ProductService(new InMemoryDaoFactory([], [], []));
@@ -153,6 +175,14 @@ public class CommandTests
             Assert.That(response.Success, Is.False);
             Assert.That(response.Message, Does.Contain("not found"));
         });
+    }
+
+    [Test]
+    public void Show_IdGivenAsFilter_IsAccepted()
+    {
+        var response = new ShowCommand(service).Execute(new Request("show", ["id=mg-0002"]));
+
+        Assert.That(response.Products.Single().Title, Is.EqualTo("Forbes"));
     }
 
     [TestCase]

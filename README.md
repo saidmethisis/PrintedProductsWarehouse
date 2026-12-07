@@ -1,4 +1,4 @@
-# Printed Products Warehouse
+| `show`   | `show BK-0005` or `show id=BK-0005`                   |# Printed Products Warehouse
 
 Console application for searching the inventory of a warehouse of printed products —
 books, magazines and newspapers. EPAM University C# course project.
@@ -31,7 +31,7 @@ dotnet test                                                         # all unit a
 | `exit`   | `exit`                                               | Close the application                      |
 
 **Filters for `find`:** `id`, `title`, `author`, `publisher` (text, case-insensitive substring;
-`id` is exact), `type` (book, magazine, newspaper), `category`, `price`, `qty`, `year`, `instock` (yes/no).
+`id` is exact), `type` (book, magazine, newspaper), `category`, `price`, `qty`, `year`, `instock` (`yes` = in stock, `no` = out of stock).
 
 **Ranges:** `price=10;50` (between), `price=10;` (from 10), `price=;50` (up to 50), `year=2020` (exact).
 
@@ -41,8 +41,16 @@ Values with spaces go in quotes: `find title="war and peace"`.
 
 ## Architecture
 
-Layered architecture; each layer is a separate project and depends only on the layer below it,
-always through interfaces created by factories.
+Layered architecture; each layer is a separate project that references only the project of the
+layer directly below it and calls it only through interfaces obtained from factories
+(`IDaoFactory`, `IServiceFactory`, `IControllerFactory`, `IViewFactory`). Only `Main` knows the
+concrete classes of every layer.
+
+Data that travels upwards is passed as immutable objects: the service returns DTOs
+(`ProductDto`, `InventorySummaryDto`), the controller wraps them in a `Response`, and the view only
+reads them. Domain entities never leave the service layer. The search request uses the domain
+value types `ProductType`, `ProductCategory` and `Range<T>` as its vocabulary, so the controller
+reads these enums and ranges but never touches entities, DAOs or data files.
 
 ```
 PrintedProductsWarehouse.Main        Program, Startup (composition root), configuration

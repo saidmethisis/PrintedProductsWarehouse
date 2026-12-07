@@ -3,10 +3,13 @@ using PrintedProductsWarehouse.Service;
 namespace PrintedProductsWarehouse.Controller.Commands;
 
 /// <summary>
-/// Shows all details of one product.
+/// Shows all details of one product. The ID can be given as is (<c>show BK-0001</c>)
+/// or in the same form as a filter (<c>show id=BK-0001</c>).
 /// </summary>
 public sealed class ShowCommand(IProductService service) : ServiceCommand(service)
 {
+    private const string IdPrefix = "id=";
+
     /// <inheritdoc />
     public override CommandInfo Info { get; } = new(
         "show",
@@ -22,6 +25,11 @@ public sealed class ShowCommand(IProductService service) : ServiceCommand(servic
         }
 
         var id = request.Parameters[0];
+        if (id.StartsWith(IdPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            id = id[IdPrefix.Length..];
+        }
+
         var product = Service.GetById(id);
 
         return product is null

@@ -125,7 +125,7 @@ public sealed class ResponseRenderer
         console.WriteLine($"  Units:         {summary.TotalUnits}");
         console.WriteLine($"  Stock value:   {FormatMoney(summary.TotalValue)}");
         console.WriteLine(
-            $"  Low stock:     {summary.LowStockCount} (1–{summary.LowStockThreshold} units)",
+            $"  Low stock:     {summary.LowStockCount} {DescribeLowStockLimit(summary.LowStockThreshold)}",
             summary.LowStockCount > 0 ? OutputStyle.Accent : OutputStyle.Normal);
         console.WriteLine(
             $"  Out of stock:  {summary.OutOfStockCount}",
@@ -158,6 +158,9 @@ public sealed class ResponseRenderer
             console.WriteLine($"      {command.Description}");
         }
     }
+
+    private static string DescribeLowStockLimit(int threshold) =>
+        threshold == 0 ? "(threshold 0: not tracked)" : threshold == 1 ? "(1 unit)" : $"(1–{threshold} units)";
 
     private static string FormatMoney(decimal amount) => amount.ToString("#,0.00", Culture);
 }

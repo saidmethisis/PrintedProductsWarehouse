@@ -11,6 +11,10 @@ find
 find price=abc
 find price=-5;
 find author=martin type=magazine
+find instock=no
+find category=science,education
+list sort=price,year
+show id=BK-0001
 show BK-0001
 show MG-0002
 show NP-0001

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace PrintedProductsWarehouse.Domain.ValueObjects;
 
 /// <summary>
@@ -36,5 +38,5 @@ public sealed record Range<T> where T : IComparable<T>
     public bool Contains(T value) => value.CompareTo(Min) >= 0 && value.CompareTo(Max) <= 0;
 
     /// <inheritdoc />
-    public override string ToString() => $"[{Min}; {Max}]";
+    public override string ToString() => string.Create(CultureInfo.InvariantCulture, $"[{Min}; {Max}]");
 }

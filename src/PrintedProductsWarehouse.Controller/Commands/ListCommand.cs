@@ -29,7 +29,7 @@ public sealed class ListCommand(IProductService service) : ServiceCommand(servic
             : Service.Search(criteria, sort);
 
         var message = products.Count == 0
-            ? "The inventory is empty."
+            ? (criteria.IsEmpty ? "The inventory is empty." : "No products match the selected type.")
             : $"{products.Count} product(s), sorted by {Describe(sort)}:";
 
         return Response.ProductList(message, products);

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace PrintedProductsWarehouse.Domain.Entities;
 
 /// <summary>
@@ -94,5 +96,6 @@ public abstract class PrintedProduct : IEquatable<PrintedProduct>
     public override int GetHashCode() => StringComparer.OrdinalIgnoreCase.GetHashCode(Id);
 
     /// <inheritdoc />
-    public override string ToString() => $"{Type} {Id} \"{Title}\" ({Year}), {Price:0.00} x {Quantity}";
+    public override string ToString() =>
+        string.Create(CultureInfo.InvariantCulture, $"{Type} {Id} \"{Title}\" ({Year}), {Price:0.00} x {Quantity}");
 }
